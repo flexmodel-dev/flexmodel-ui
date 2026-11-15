@@ -1,15 +1,3 @@
-/**
- * 函数执行日志
- */
-export interface FunctionLog {
-  id: string;
-  functionName: string;
-  level: string;
-  message: string;
-  traceId?: string;
-  createdAt: string;
-}
-
 export interface ApiLogRef {
   id: string;
   path: string;

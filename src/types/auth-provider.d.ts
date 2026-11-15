@@ -4,7 +4,7 @@
 export interface AuthProviderConfig {
   name: string;
   projectId?: string;
-  type: 'oidc' | 'function';
+  type: 'oidc';
   enabled: boolean;
   config: Record<string, any>;
   createdAt?: string;
@@ -26,12 +26,4 @@ export interface OidcConfig {
    * 仅当 UI 上"全部范围"未勾选时才保存到后台。
    */
   permissionScope?: string[];
-}
-
-/**
- * Function 配置
- */
-export interface FunctionConfig {
-  type: 'function';
-  functionName: string;
 }

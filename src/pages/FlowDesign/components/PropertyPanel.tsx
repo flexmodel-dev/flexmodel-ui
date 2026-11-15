@@ -22,7 +22,6 @@ import {Edge, Node} from '@xyflow/react';
 import ScriptEditorModal from '../../../components/common/ScriptEditorModal';
 import FieldMappingComponent from '../../../components/common/FieldMappingComponent';
 import {getModelList} from '@/services/model';
-import {FunctionResponse, getFunctionList} from '@/services/function';
 
 import {EntitySchema, EnumSchema, NativeQuerySchema} from '@/types/data-modeling';
 import {useProject} from '@/store/appStore';
@@ -79,7 +78,6 @@ const PropertyPanel = ({
   const [selectedModel, setSelectedModel] = React.useState<EntitySchema | null>(null);
   const [scriptEditorVisible, setScriptEditorVisible] = React.useState(false);
   const [sqlEditorVisible, setSqlEditorVisible] = React.useState(false);
-  const [functions, setFunctions] = React.useState<FunctionResponse[]>([]);
 
   const handleScriptChange = (value: string) => {
     form.setFieldValue(['properties', 'script'], value);
@@ -159,26 +157,6 @@ const PropertyPanel = ({
     fetchModels();
     return () => {
       setModels([]);
-    };
-  }, [projectId]);
-
-  React.useEffect(() => {
-    if (!projectId) {
-      return;
-    }
-
-    const fetchFunctions = async () => {
-      try {
-        const res = await getFunctionList(projectId, { size: 1000 });
-        setFunctions(res.list || []);
-      } catch (error) {
-        console.error('获取边缘函数列表失败:', error);
-        setFunctions([]);
-      }
-    };
-    fetchFunctions();
-    return () => {
-      setFunctions([]);
     };
   }, [projectId]);
 
@@ -531,41 +509,6 @@ const PropertyPanel = ({
               name={['properties', 'resultPath']}
             >
               <Input placeholder="例如: records" />
-            </Form.Item>
-          </>
-        );
-
-      case 'function':
-        return (
-          <>
-            <Form.Item
-              label="边缘函数"
-              name={['properties', 'functionName']}
-              rules={[{required: true, message: '请选择边缘函数'}]}
-            >
-              <Select
-                placeholder="请选择边缘函数"
-                showSearch
-                optionFilterProp="label"
-                options={functions.map(fn => ({
-                  label: fn.name,
-                  value: fn.name,
-                }))}
-              />
-            </Form.Item>
-            <Form.Item
-              label="输入数据路径"
-              name={['properties', 'inputPath']}
-              tooltip="从流程变量中提取数据作为函数输入，留空则传入全部流程变量"
-            >
-              <Input placeholder="例如: orderData，留空传入全部变量" />
-            </Form.Item>
-            <Form.Item
-              label="结果存放路径"
-              name={['properties', 'resultPath']}
-              tooltip="边缘函数返回值在流程变量中的存储路径"
-            >
-              <Input placeholder="例如: functionResult" />
             </Form.Item>
           </>
         );

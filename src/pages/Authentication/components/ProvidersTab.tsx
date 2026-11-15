@@ -7,14 +7,13 @@ import type {AuthProviderConfig} from "@/types/auth-provider";
 import {getModelList} from "@/services/model";
 import type {EntitySchema, NativeQuerySchema} from "@/types/data-modeling";
 import OidcForm from "@/pages/Authentication/components/OidcForm";
-import FunctionForm from "@/pages/Authentication/components/FunctionForm";
 import {allPerms, compressPermissions, expandPermissions, PERM_GROUPS,} from "@/pages/Authentication/permissionScope";
 import PermissionPicker, {type UiGroup} from "@/pages/Authentication/components/PermissionPicker";
 
-type AuthMethod = "none" | "oidc" | "function";
+type AuthMethod = "none" | "oidc";
 
-// 认证类型专属表单字段（切换认证方式时重置）；权限范围字段为 OIDC / Function 共享，不在其中。
-const TYPE_SPECIFIC_FIELDS = ["issuer", "clientId", "clientSecret", "functionName"];
+// 认证类型专属表单字段（切换认证方式时重置）；权限范围字段为 OIDC 专属，不在其中。
+const TYPE_SPECIFIC_FIELDS = ["issuer", "clientId", "clientSecret"];
 
 const ProvidersTab: React.FC = () => {
   const { t } = useTranslation();
@@ -61,7 +60,7 @@ const ProvidersTab: React.FC = () => {
       if (active) {
         setAuthMethod(active.type);
         const cfg = (active.config || {}) as Record<string, any>;
-        // OIDC / Function 共用的权限范围回填：根据后台配置展开为 UI 勾选状态。
+        // OIDC 权限范围回填：根据后台配置展开为 UI 勾选状态。
         const stored = Array.isArray(cfg.permissions) ? cfg.permissions : [];
         const isFull = stored.includes("*");
         const individuals = isFull ? allPerms(models) : expandPermissions(stored, models);
@@ -140,7 +139,7 @@ const ProvidersTab: React.FC = () => {
       //   其余 → 原始细粒度串。
       // scopeAll 为 UI-only 的开关字段，仅作为"全部范围"的 UI 状态，保存时翻译后删除。
       const config: Record<string, any> = {...values, type: authMethod};
-      // OIDC / Function 共用的权限范围压缩逻辑
+      // OIDC 权限范围压缩逻辑
       const all = values.scopeAll !== false;
       if (all) {
         config.permissions = ["*"];
@@ -191,7 +190,6 @@ const ProvidersTab: React.FC = () => {
           >
             <Radio value="none">{t("auth_none")}</Radio>
             <Radio value="oidc">OpenID Connect (OIDC)</Radio>
-            <Radio value="function">{t("function")}</Radio>
           </Radio.Group>
         </Form.Item>
 
@@ -205,7 +203,6 @@ const ProvidersTab: React.FC = () => {
         )}
 
         {authMethod === "oidc" && <OidcForm/>}
-        {authMethod === "function" && <FunctionForm />}
 
         {authMethod !== "none" && (
           <>
@@ -229,7 +226,7 @@ const ProvidersTab: React.FC = () => {
   );
 };
 
-// ── 权限范围区域（OIDC / Function 共用） ──
+// ── 权限范围区域（OIDC 使用） ──
 
 interface ScopeSectionProps {
   models: string[];

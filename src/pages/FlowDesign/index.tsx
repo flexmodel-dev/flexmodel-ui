@@ -539,11 +539,6 @@ const FlowDesign: React.FC = () => {
           if (!datasourceName || !modelName) {
             currentInvalidNodes.add(node.id);
           }
-        } else if (subType === 'function') {
-          const functionName = (node.data?.properties as any)?.functionName;
-          if (!functionName) {
-            currentInvalidNodes.add(node.id);
-          }
         }
       }
     }
@@ -655,11 +650,6 @@ const FlowDesign: React.FC = () => {
           const datasourceName = (node.data?.properties as any)?.datasourceName;
           const modelName = (node.data?.properties as any)?.modelName;
           if (!datasourceName || !modelName) {
-            currentInvalidNodes.add(node.id);
-          }
-        } else if (subType === 'function') {
-          const functionName = (node.data?.properties as any)?.functionName;
-          if (!functionName) {
             currentInvalidNodes.add(node.id);
           }
         }

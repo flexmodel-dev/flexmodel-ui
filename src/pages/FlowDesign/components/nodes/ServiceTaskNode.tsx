@@ -36,8 +36,6 @@ const ServiceTaskNode: React.FC<NodeProps> = ({data, selected, id}) => {
         return <CodeOutlined {...iconProps} style={{color: colors.warning}}/>;
       case 'sql':
         return <DatabaseOutlined {...iconProps} style={{color: colors.secondary}}/>;
-      case 'function':
-        return <CloudOutlined {...iconProps} style={{color: colors['accent-purple-deep']}}/>;
       default:
         return <SettingOutlined {...iconProps} style={{color: token.colorPrimary}}/>;
     }
@@ -69,9 +67,6 @@ const ServiceTaskNode: React.FC<NodeProps> = ({data, selected, id}) => {
         break;
       case 'sql':
         baseName = '执行SQL';
-        break;
-      case 'function':
-        baseName = '调用函数';
         break;
       default:
         baseName = '自动任务';

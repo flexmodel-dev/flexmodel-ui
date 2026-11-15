@@ -24,7 +24,7 @@ import {
   CloudUploadOutlined,
   AppstoreOutlined,
   DashboardOutlined,
-  KeyOutlined, FunctionOutlined,
+  KeyOutlined,
 } from "@ant-design/icons";
 import GraphQLAPI from "@/pages/GraphQLAPI";
 import Flow from "@/pages/Flow";
@@ -37,8 +37,6 @@ import JobExecutionLogList from "./pages/Scheduling/components/JobExecutionLogLi
 import FlowDetail from "./pages/FlowDetail";
 import Project from "./pages/Project";
 import ApiKeys from "./pages/ApiKeys";
-import Functions from "./pages/Functions";
-import FunctionEditor from "./pages/Functions/FunctionEditor";
 import ProjectSettings from "./pages/ProjectSettings";
 
 export interface RouteConfig {
@@ -176,28 +174,6 @@ export const projectRoutes: RouteConfig[] = [
         translationKey: "log.job_execution_log",
       },
     ]
-  },
-  {
-    path: "/project/:projectId/functions",
-    element: <Functions/>,
-    icon: FunctionOutlined,
-    translationKey: "function.title",
-  },
-  {
-    path: "/project/:projectId/functions/editor",
-    element: <FunctionEditor/>,
-    icon: CodeOutlined,
-    translationKey: "function.editor",
-    hideInMenu: true,
-    hideLayout: false,
-  },
-  {
-    path: "/project/:projectId/functions/editor/:name",
-    element: <FunctionEditor/>,
-    icon: CodeOutlined,
-    translationKey: "function.editor",
-    hideInMenu: true,
-    hideLayout: false,
   },
   {
     path: "/project/:projectId/storage",
