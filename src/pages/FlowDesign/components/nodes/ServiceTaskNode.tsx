@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {Handle, NodeProps, Position} from '@xyflow/react';
 import {
-  CloudOutlined,
   CodeOutlined,
   DatabaseOutlined,
   DeleteOutlined,

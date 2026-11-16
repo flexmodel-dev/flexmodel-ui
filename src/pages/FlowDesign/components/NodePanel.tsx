@@ -3,7 +3,6 @@ import {Button, Card, Col, Collapse, Row, Space, Typography} from 'antd';
 import {colors} from '@/theme/designTokens';
 import {
   CloseCircleOutlined,
-  CloudOutlined,
   CodeOutlined,
   DatabaseOutlined,
   EditOutlined,
@@ -51,7 +50,6 @@ const NodePanel: React.FC<NodePanelProps> = ({onHide}) => {
       'delete-record': <MinusOutlined style={{color: colors.info}}/>,
       'js-script': <CodeOutlined style={{color: colors.warning}}/>,
       'sql': <DatabaseOutlined style={{color: colors.secondary}}/>,
-      'cloud-function': <CloudOutlined style={{color: colors['accent-purple-deep']}}/>,
       'call-service': <LinkOutlined style={{color: colors['ink-muted']}}/>,
     };
     return iconMap[iconType] || <UserOutlined/>;
