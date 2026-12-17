@@ -11,7 +11,6 @@ import {
   ApiOutlined,
   BranchesOutlined,
   CloudServerOutlined,
-  CodeOutlined,
   ContainerOutlined,
   DatabaseOutlined,
   DeploymentUnitOutlined,
